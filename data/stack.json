@@ -1,0 +1,175 @@
+{
+  "scope": "all",
+  "repos": 24,
+  "private": 17,
+  "totalRepos": 28,
+  "totalPrivate": 21,
+  "lastPush": {
+    "name": null,
+    "at": "2026-12-03T20:53:35Z"
+  },
+  "languages": [
+    [
+      "TypeScript",
+      "typescript",
+      58
+    ],
+    [
+      "JavaScript",
+      "javascript",
+      15
+    ],
+    [
+      "Rust",
+      "rust",
+      10
+    ],
+    [
+      "CSS",
+      "css",
+      6
+    ],
+    [
+      "HTML",
+      "html5",
+      5
+    ]
+  ],
+  "stack": {
+    "Frontend": [
+      [
+        "React",
+        "react",
+        10
+      ],
+      [
+        "Next.js",
+        "nextdotjs",
+        9
+      ],
+      [
+        "Tailwind CSS",
+        "tailwindcss",
+        6
+      ],
+      [
+        "Motion",
+        "framer",
+        2
+      ],
+      [
+        "three.js",
+        "threedotjs",
+        2
+      ]
+    ],
+    "Backend": [
+      [
+        "Node.js",
+        "nodedotjs",
+        17
+      ],
+      [
+        "discord.js",
+        "discorddotjs",
+        3
+      ],
+      [
+        "Prisma",
+        "prisma",
+        3
+      ],
+      [
+        "Express",
+        "express",
+        2
+      ],
+      [
+        "Drizzle",
+        "drizzle",
+        1
+      ]
+    ],
+    "Data": [
+      [
+        "Firebase",
+        "firebase",
+        4
+      ],
+      [
+        "PostgreSQL",
+        "postgresql",
+        4
+      ],
+      [
+        "MySQL",
+        "mysql",
+        2
+      ],
+      [
+        "Redis",
+        "redis",
+        2
+      ],
+      [
+        "SQLite",
+        "sqlite",
+        2
+      ]
+    ],
+    "Platform": [
+      [
+        "GitHub Actions",
+        "githubactions",
+        10
+      ],
+      [
+        "Docker",
+        "docker",
+        6
+      ],
+      [
+        "CF Workers",
+        "cloudflareworkers",
+        2
+      ],
+      [
+        "nginx",
+        "nginx",
+        1
+      ],
+      [
+        "Vercel",
+        "vercel",
+        1
+      ]
+    ],
+    "Tooling": [
+      [
+        "ESLint",
+        "eslint",
+        6
+      ],
+      [
+        "Vitest",
+        "vitest",
+        3
+      ],
+      [
+        "Vite",
+        "vite",
+        2
+      ],
+      [
+        "pnpm",
+        "pnpm",
+        1
+      ],
+      [
+        "Prettier",
+        "prettier",
+        1
+      ]
+    ]
+  }
+}
