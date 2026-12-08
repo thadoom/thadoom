@@ -43,27 +43,34 @@ async function fetchData() {
   return body.data.user;
 }
 
+// Each SVG carries two layouts: .d for desktop, .m with larger type when the image is drawn narrower than 640px.
+const SWITCH = '.m{display:none}@media (max-width:640px){.d{display:none}.m{display:inline}}';
+
 function masthead(t, { since, lastPush }) {
   const label = `font-family="${MONO}" font-size="17" letter-spacing="2.2" fill="${t.muted}"`;
+  const big = `font-family="${MONO}" font-size="38" letter-spacing="3" fill="${t.muted}"`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-label="thaDoom. Dominik, software developer in Veneto, Italy."><title>thaDoom</title>
-<style>@media (prefers-reduced-motion:no-preference){.n{animation:up 1s cubic-bezier(.16,1,.3,1) both}.r{transform-box:fill-box;transform-origin:left;animation:draw 1.2s cubic-bezier(.16,1,.3,1) .15s both}.f{animation:in .8s ease .5s both}}@keyframes up{from{opacity:0;transform:translateY(18px)}}@keyframes draw{from{transform:scaleX(0)}}@keyframes in{from{opacity:0}}</style>
-<text x="0" y="34" ${label}>DOMINIK · VENETO, ITALY</text>
-<text x="1200" y="34" text-anchor="end" ${label}>ON GITHUB SINCE ${since}</text>
+<style>${SWITCH}@media (prefers-reduced-motion:no-preference){.n{animation:up 1s cubic-bezier(.16,1,.3,1) both}.r{transform-box:fill-box;transform-origin:left;animation:draw 1.2s cubic-bezier(.16,1,.3,1) .15s both}.f{animation:in .8s ease .5s both}}@keyframes up{from{opacity:0;transform:translateY(18px)}}@keyframes draw{from{transform:scaleX(0)}}@keyframes in{from{opacity:0}}</style>
+<text class="d" x="0" y="34" ${label}>DOMINIK · VENETO, ITALY</text>
+<text class="d" x="1200" y="34" text-anchor="end" ${label}>ON GITHUB SINCE ${since}</text>
+<text class="m" x="0" y="40" ${big}>DOMINIK · VENETO, ITALY</text>
 <text class="n" x="-6" y="208" font-family="${SANS}" font-size="156" font-weight="700" letter-spacing="-7" fill="${t.fg}">thaDoom<tspan fill="${t.accent}">.</tspan></text>
 <rect class="r" x="0" y="252" width="1200" height="1.5" fill="${t.line}"/>
-<g class="f" font-family="${MONO}" font-size="17" letter-spacing="1.2">
+<g class="f d" font-family="${MONO}" font-size="17" letter-spacing="1.2">
 <text x="0" y="300"><tspan fill="${t.muted}">WEB </tspan><tspan fill="${t.fg}"> TypeScript, Next.js</tspan></text>
 <text x="420" y="300"><tspan fill="${t.muted}">DESKTOP </tspan><tspan fill="${t.fg}"> Rust</tspan></text>
 <text x="1200" y="300" text-anchor="end"><tspan fill="${t.muted}">LAST PUSH </tspan><tspan fill="${t.fg}"> ${esc(lastPush)}</tspan></text>
-</g></svg>`;
+</g>
+<text class="f m" x="0" y="318" ${big}>LAST PUSH <tspan fill="${t.fg}">${esc(lastPush)}</tspan></text>
+</svg>`;
 }
 
 function year(t, days, total) {
-  const W = 1200, base = 228, maxH = 150, step = W / days.length;
+  const W = 1200, base = 250, maxH = 150, step = W / days.length;
   const bw = Math.max(1.4, step * 0.58);
   const max = Math.max(1, ...days.map((d) => d.contributionCount));
   const top = days.reduce((a, d) => (d.contributionCount > a.contributionCount ? d : a), days[0]);
-  let bars = '', months = '';
+  let bars = '', ticks = '', months = '', monthsM = '';
   days.forEach((d, i) => {
     const x = (i * step).toFixed(2);
     const c = d.contributionCount;
@@ -72,22 +79,32 @@ function year(t, days, total) {
       const h = Math.max(4, Math.sqrt(c / max) * maxH); // sqrt: quiet days stay visible next to big ones
       bars += `<rect x="${x}" y="${(base - h).toFixed(1)}" width="${bw.toFixed(2)}" height="${h.toFixed(1)}" fill="${d === top ? t.accent : t.fg}"${d === top ? '' : ' fill-opacity=".82"'}/>`;
     }
-    if (d.date.endsWith('-01') && i * step < W - 44) {
-      months += `<rect x="${x}" y="${base + 10}" width="1" height="8" fill="${t.line}"/><text x="${(i * step + 6).toFixed(1)}" y="${base + 30}">${MONTHS[+d.date.slice(5, 7) - 1].toUpperCase()}</text>`;
+    if (d.date.endsWith('-01')) {
+      const m = MONTHS[+d.date.slice(5, 7) - 1].toUpperCase();
+      ticks += `<rect x="${x}" y="${base + 10}" width="1" height="8" fill="${t.line}"/>`;
+      if (i * step < W - 44) months += `<text x="${(i * step + 6).toFixed(1)}" y="${base + 32}">${m}</text>`;
+      if (i * step < W - 60) monthsM += `<text x="${(i * step + 6).toFixed(1)}" y="${base + 48}">${m[0]}</text>`;
     }
   });
   const ti = days.indexOf(top), tx = Math.min(W - 4, Math.max(4, ti * step + bw / 2));
-  const anchor = tx > W - 160 ? 'end' : tx < 160 ? 'start' : 'middle';
-  const topY = base - Math.max(4, Math.sqrt(top.contributionCount / max) * maxH) - 12;
+  const anchor = tx > W - 300 ? 'end' : tx < 300 ? 'start' : 'middle';
+  const topY = base - Math.max(4, Math.sqrt(top.contributionCount / max) * maxH) - 14;
+  const peak = `${day(top.date).slice(0, -5)} · ${top.contributionCount}`;
   const label = `font-family="${MONO}" font-size="17" letter-spacing="2.2" fill="${t.muted}"`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" role="img" aria-label="${num(total)} contributions in the last twelve months. Busiest day: ${day(top.date)}, ${top.contributionCount}."><title>${num(total)} contributions in the last twelve months</title>
-<style>@media (prefers-reduced-motion:no-preference){.w{transform-box:fill-box;transform-origin:left;animation:wipe 1.8s cubic-bezier(.16,1,.3,1) both}.p{animation:in .6s ease 1.4s both}}@keyframes wipe{from{transform:scaleX(0)}}@keyframes in{from{opacity:0}}</style>
+  const big = `font-family="${MONO}" font-size="36" letter-spacing="2" fill="${t.muted}"`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 305" role="img" aria-label="${num(total)} contributions in the last twelve months. Busiest day: ${day(top.date)}, ${top.contributionCount}."><title>${num(total)} contributions in the last twelve months</title>
+<style>${SWITCH}@media (prefers-reduced-motion:no-preference){.w{transform-box:fill-box;transform-origin:left;animation:wipe 1.8s cubic-bezier(.16,1,.3,1) both}.p{animation:in .6s ease 1.4s both}}@keyframes wipe{from{transform:scaleX(0)}}@keyframes in{from{opacity:0}}</style>
 <defs><clipPath id="c"><rect class="w" x="0" y="0" width="1200" height="${base + 1}"/></clipPath></defs>
-<text x="0" y="22" ${label}>LAST 12 MONTHS</text>
-<text x="1200" y="22" text-anchor="end" ${label}><tspan fill="${t.fg}">${num(total)}</tspan> CONTRIBUTIONS</text>
+<text class="d" x="0" y="24" ${label}>LAST 12 MONTHS</text>
+<text class="d" x="1200" y="24" text-anchor="end" ${label}><tspan fill="${t.fg}">${num(total)}</tspan> CONTRIBUTIONS</text>
+<text class="m" x="0" y="36" ${big}>12 MONTHS</text>
+<text class="m" x="1200" y="36" text-anchor="end" ${big}><tspan fill="${t.fg}">${num(total)}</tspan> CONTRIB.</text>
 <g clip-path="url(#c)">${bars}</g>
-<text class="p" x="${tx.toFixed(1)}" y="${topY.toFixed(1)}" text-anchor="${anchor}" font-family="${MONO}" font-size="15" fill="${t.accent}">${day(top.date).slice(0, -5)} · ${top.contributionCount}</text>
-<g font-family="${MONO}" font-size="14" letter-spacing="1.5" fill="${t.muted}">${months}</g>
+<text class="p d" x="${tx.toFixed(1)}" y="${topY.toFixed(1)}" text-anchor="${anchor}" font-family="${MONO}" font-size="15" fill="${t.accent}">${peak}</text>
+<text class="p m" x="${tx.toFixed(1)}" y="${topY.toFixed(1)}" text-anchor="${anchor}" font-family="${MONO}" font-size="30" fill="${t.accent}">${peak}</text>
+${ticks}
+<g class="d" font-family="${MONO}" font-size="14" letter-spacing="1.5" fill="${t.muted}">${months}</g>
+<g class="m" font-family="${MONO}" font-size="30" fill="${t.muted}">${monthsM}</g>
 </svg>`;
 }
 
@@ -97,10 +114,12 @@ function table(repos) {
     const what = n.what ?? r.description;
     const stack = n.stack ?? r.primaryLanguage?.name ?? '';
     const rel = r.latestRelease;
-    const latest = rel ? `[${esc(rel.tagName)}](${rel.url}), ${day(rel.publishedAt)}` : `pushed ${day(r.pushedAt)}`;
-    return `| [**${esc(r.name)}**](${r.url}) | ${esc(what).replace(/\|/g, '\\|')} | ${esc(stack)} | ${latest} |`;
+    const nb = (iso) => day(iso).replace(/ /g, '&nbsp;'); // keep the date on one line in the table
+    const latest = rel ? `[${esc(rel.tagName)}](${rel.url}), ${nb(rel.publishedAt)}` : `pushed&nbsp;${nb(r.pushedAt)}`;
+    const meta = [stack && esc(stack), latest].filter(Boolean).join('<br>');
+    return `| [**${esc(r.name)}**](${r.url})<br><sub>${meta}</sub> | ${esc(what).replace(/\|/g, '\\|')} |`;
   });
-  return ['| Project | What it does | Built with | Latest |', '| :-- | :-- | :-- | :-- |', ...rows].join('\n');
+  return ['| Project | What it does |', '| :-- | :-- |', ...rows].join('\n');
 }
 
 function replaceBlock(md, name, content) {
