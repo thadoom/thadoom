@@ -17,12 +17,15 @@ Most of my code is private, because it belongs to clients or I keep it closed. E
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-platform-dark.svg"><img src="assets/stack-platform-light.svg" width="132" align="top" alt="Platform"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-tooling-dark.svg"><img src="assets/stack-tooling-light.svg" width="132" align="top" alt="Tooling"></picture>
 
-<sub>Read from 24 repositories pushed in the last 12 months, 17 of them private. Languages by share of code, the rest by how many repositories use it.</sub>
+<sub>Read from 25 repositories pushed in the last 12 months, 17 of them private. Languages by share of code, the rest by how many repositories use it.</sub>
 <!-- stack:end -->
 
 <br>
 
 <!-- projects:start -->
+**[oxide20](https://github.com/thadoom/oxide20)** <sub>CSS, JavaScript · [v0.1.0](https://github.com/thadoom/oxide20/releases/tag/v0.1.0) · 22 Dec 2026</sub><br>
+Oxide20, a tabletop role-playing game for Windows: download, site and packs made by players
+
 **[radar](https://github.com/thadoom/radar)** <sub>Rust, egui · [v0.3.1](https://github.com/thadoom/radar/releases/tag/v0.3.1) · 28 Nov 2026</sub><br>
 Desktop reader for RSS and Atom feeds, with keyword alerts and OSV checks on lockfiles.
 
