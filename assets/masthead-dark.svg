@@ -6,8 +6,8 @@
 <text class="n" x="-6" y="208" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="156" font-weight="700" letter-spacing="-7" fill="#e6edf3">thaDoom<tspan fill="#52cc86">.</tspan></text>
 <rect class="r" x="0" y="252" width="1200" height="1.5" fill="#30363d"/>
 <g class="f d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="17" letter-spacing="1.2">
-<text x="0" y="300" fill="#e6edf3">29 REPOS · 21 PRIVATE</text>
-<text x="1200" y="300" text-anchor="end"><tspan fill="#8b949e">LAST PUSH </tspan><tspan fill="#e6edf3"> oxide20, 22 Dec</tspan></text>
+<text x="0" y="300" fill="#e6edf3">30 REPOS · 22 PRIVATE</text>
+<text x="1200" y="300" text-anchor="end"><tspan fill="#8b949e">LAST PUSH </tspan><tspan fill="#e6edf3"> oxide20, 24 Dec</tspan></text>
 </g>
-<text class="f m" x="0" y="318" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="38" letter-spacing="3" fill="#8b949e">LAST PUSH <tspan fill="#e6edf3">oxide20, 22 Dec</tspan></text>
+<text class="f m" x="0" y="318" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="38" letter-spacing="3" fill="#8b949e">LAST PUSH <tspan fill="#e6edf3">oxide20, 24 Dec</tspan></text>
 </svg>
