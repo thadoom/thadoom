@@ -23,7 +23,7 @@ Most of my code is private, because it belongs to clients or I keep it closed. E
 <br>
 
 <!-- projects:start -->
-**[oxide20](https://github.com/thadoom/oxide20)** <sub>CSS, HTML, Python · [v0.3.1](https://github.com/thadoom/oxide20/releases/tag/v0.3.1) · 24 Dec 2026</sub><br>
+**[oxide20](https://github.com/thadoom/oxide20)** <sub>CSS, HTML, Python · [v0.5.0](https://github.com/thadoom/oxide20/releases/tag/v0.5.0) · 26 Dec 2026</sub><br>
 Tabletop RPG for Windows with an MCP server inside: your AI can write maps, characters and adventures. Pre-alpha.
 
 **[radar](https://github.com/thadoom/radar)** <sub>Rust, egui · [v0.3.1](https://github.com/thadoom/radar/releases/tag/v0.3.1) · 28 Nov 2026</sub><br>
