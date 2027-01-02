@@ -17,13 +17,13 @@ Most of my code is private, because it belongs to clients or I keep it closed. E
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-platform-dark.svg"><img src="assets/stack-platform-light.svg" width="132" align="top" alt="Platform"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-tooling-dark.svg"><img src="assets/stack-tooling-light.svg" width="132" align="top" alt="Tooling"></picture>
 
-<sub>Read from 26 repositories pushed in the last 12 months, 18 of them private. Languages by share of code, the rest by how many repositories use it.</sub>
+<sub>Read from 25 repositories pushed in the last 12 months, 18 of them private. Languages by share of code, the rest by how many repositories use it.</sub>
 <!-- stack:end -->
 
 <br>
 
 <!-- projects:start -->
-**[oxide20](https://github.com/thadoom/oxide20)** <sub>CSS, Python, HTML · [v0.5.8](https://github.com/thadoom/oxide20/releases/tag/v0.5.8) · 31 Dec 2026</sub><br>
+**[oxide20](https://github.com/thadoom/oxide20)** <sub>CSS, Python, HTML · [v0.6.0](https://github.com/thadoom/oxide20/releases/tag/v0.6.0) · 2 Jan 2027</sub><br>
 Tabletop RPG for Windows with an MCP server inside: your AI can write maps, characters and adventures. Pre-alpha.
 
 **[radar](https://github.com/thadoom/radar)** <sub>Rust, egui · [v0.3.1](https://github.com/thadoom/radar/releases/tag/v0.3.1) · 28 Nov 2026</sub><br>
